@@ -4,160 +4,274 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#ffffff">
 <title>我的 Kindle 月曆</title>
+
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  padding: 18px;
+  padding: 8px;
   background: #fff;
   color: #111;
   font-family: Arial, sans-serif;
+  font-size: 16px;
 }
-.wrap { max-width: 850px; margin: auto; }
+
+.wrap {
+  max-width: 600px;
+  margin: auto;
+}
+
 .header {
   text-align: center;
-  border-bottom: 3px solid #111;
-  padding-bottom: 12px;
+  border-bottom: 2px solid #111;
+  padding: 5px 0 8px;
 }
-h1 { font-size: 30px; margin: 5px; }
-.today { font-size: 23px; font-weight: bold; }
+
+.today {
+  font-size: 24px;
+  font-weight: bold;
+}
+
 .monthbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin: 18px 0 10px;
+  display: table;
+  width: 100%;
+  margin: 8px 0 5px;
 }
-.monthbar button, button {
-  background: white;
-  color: black;
-  border: 2px solid black;
-  padding: 9px 13px;
-  font-size: 17px;
-  border-radius: 5px;
-}
-.monthname { font-size: 25px; font-weight: bold; }
-.calendar {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 4px;
-}
-.dayname {
+
+.monthbar > div {
+  display: table-cell;
+  vertical-align: middle;
   text-align: center;
-  font-size: 17px;
-  font-weight: bold;
-  padding: 9px 0;
-  border-bottom: 2px solid black;
 }
-.day {
-  min-height: 55px;
-  border: 1px solid #999;
-  text-align: center;
-  padding: 10px 2px;
-  font-size: 19px;
-}
-.day.todaymark {
-  background: #111;
-  color: white;
-  font-weight: bold;
-}
-.day.empty { border: 0; }
-.section {
-  border-top: 3px solid #111;
-  margin-top: 22px;
-  padding-top: 12px;
-}
-h2 { font-size: 23px; margin: 5px 0 12px; }
-.weather {
-  border: 2px solid black;
-  padding: 14px;
+
+.monthname {
   font-size: 20px;
+  font-weight: bold;
 }
-.taskrow {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 9px 3px;
-  border-bottom: 1px solid #999;
+
+button {
+  background: #fff;
+  color: #111;
+  border: 1px solid #111;
+  border-radius: 3px;
+  padding: 5px 9px;
+  font-size: 15px;
+}
+
+.calendar {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.calendar th {
+  font-size: 15px;
+  padding: 5px 0;
+  border-bottom: 2px solid #111;
+}
+
+.calendar td {
+  height: 32px;
+  border: 1px solid #aaa;
+  text-align: center;
+  font-size: 17px;
+  padding: 3px 0;
+}
+
+.calendar td.empty {
+  border-color: #fff;
+}
+
+.calendar td.todaymark {
+  background: #111;
+  color: #fff;
+  font-weight: bold;
+}
+
+.section {
+  border-top: 2px solid #111;
+  margin-top: 10px;
+  padding-top: 6px;
+}
+
+h2 {
   font-size: 18px;
+  margin: 0 0 5px;
 }
-.taskrow input { width: 22px; height: 22px; }
-.taskrow.done span {
+
+.weather {
+  padding: 3px 0;
+  line-height: 1.5;
+}
+
+.temperature {
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.weather-detail {
+  font-size: 15px;
+}
+
+.small {
+  font-size: 12px;
+  color: #555;
+}
+
+.taskrow {
+  display: table;
+  width: 100%;
+  border-bottom: 1px solid #bbb;
+  padding: 4px 0;
+}
+
+.taskrow > div {
+  display: table-cell;
+  vertical-align: middle;
+}
+
+.taskcheck {
+  width: 26px;
+}
+
+.taskcheck input {
+  width: 19px;
+  height: 19px;
+}
+
+.tasktext {
+  font-size: 16px;
+  word-wrap: break-word;
+  word-break: break-word;
+}
+
+.taskdelete {
+  width: 42px;
+  text-align: right;
+}
+
+.taskdelete button {
+  font-size: 12px;
+  padding: 3px 5px;
+}
+
+.done .tasktext {
   text-decoration: line-through;
   color: #777;
 }
-.taskrow button {
-  margin-left: auto;
-  padding: 4px 9px;
-  font-size: 14px;
-}
+
 .addrow {
-  display: flex;
-  gap: 6px;
-  margin-top: 12px;
+  display: table;
+  width: 100%;
+  margin-top: 6px;
 }
+
+.addrow > div {
+  display: table-cell;
+  vertical-align: middle;
+}
+
 .addrow input {
-  min-width: 0;
-  flex: 1;
-  font-size: 17px;
-  padding: 10px;
-  border: 2px solid black;
+  width: 100%;
+  border: 1px solid #111;
+  padding: 6px;
+  font-size: 15px;
+  background: #fff;
+  color: #111;
 }
+
+.addbutton {
+  width: 52px;
+  padding-left: 4px;
+}
+
 .footer {
   text-align: center;
-  margin-top: 20px;
-  font-size: 14px;
+  margin-top: 9px;
+  padding-top: 6px;
+  border-top: 1px solid #aaa;
 }
-@media (max-width: 500px) {
-  body { padding: 9px; }
-  h1 { font-size: 25px; }
-  .day { min-height: 43px; font-size: 17px; padding: 9px 1px; }
-  .monthname { font-size: 21px; }
+
+.footer button {
+  font-size: 13px;
+}
+
+#task-status {
+  margin-top: 4px;
 }
 </style>
 </head>
+
 <body>
+
 <div class="wrap">
+
   <div class="header">
-    <h1>我的生活月曆</h1>
     <div class="today" id="today"></div>
   </div>
 
   <div class="monthbar">
-    <button onclick="changeMonth(-1)">上個月</button>
+    <div style="width:65px">
+      <button onclick="changeMonth(-1)">
+        &lt; 上月
+      </button>
+    </div>
+
     <div class="monthname" id="monthname"></div>
-    <button onclick="changeMonth(1)">下個月</button>
-  </div>
 
-  <div class="calendar" id="calendar"></div>
-  
-<div class="section">
-  <h2>今日天氣｜新北市淡水區</h2>
-  <div class="weather" id="weather">
-    正在取得淡水天氣資料……
-  </div>
-  <div style="font-size:14px;margin-top:8px" id="weather-time">
-    天氣資料載入中
-  </div>
-</div
-
-  <div class="section">
-    <h2>今日工作事項</h2>
-    <div id="tasks"></div>
-    <div class="addrow">
-      <input id="taskinput" type="text"
-        placeholder="輸入今天要做的事">
-      <button onclick="addTask()">新增</button>
+    <div style="width:65px">
+      <button onclick="changeMonth(1)">
+        下月 &gt;
+      </button>
     </div>
   </div>
 
-  <div class="footer">
-    KINDLE PERSONAL DASHBOARD
+  <table class="calendar" id="calendar"></table>
+
+  <div class="section">
+    <h2>今日天氣｜淡水區</h2>
+
+    <div class="weather" id="weather">
+      正在取得天氣資料……
+    </div>
+
+    <div class="small" id="weather-time"></div>
   </div>
+
+  <div class="section">
+    <h2 id="task-title">今日工作事項</h2>
+
+    <div id="tasks"></div>
+
+    <div class="addrow">
+      <div>
+        <input id="taskinput" type="text"
+          placeholder="輸入工作事項"
+          onkeydown="if(event.keyCode===13){addTask();}">
+      </div>
+
+      <div class="addbutton">
+        <button onclick="addTask()">新增</button>
+      </div>
+    </div>
+
+    <div class="small" id="task-status"></div>
+  </div>
+
+  <div class="footer">
+    <button onclick="location.reload()">
+      重新整理
+    </button>
+  </div>
+
 </div>
 
 <script>
+
 var now = new Date();
 var viewYear = now.getFullYear();
 var viewMonth = now.getMonth();
@@ -170,212 +284,321 @@ function dateKey(y,m,d) {
   return y + "-" + pad(m+1) + "-" + pad(d);
 }
 
-function updateToday() {
-  var days = ["星期日","星期一","星期二",
-              "星期三","星期四","星期五","星期六"];
+function currentKey() {
   var d = new Date();
+  return dateKey(
+    d.getFullYear(),
+    d.getMonth(),
+    d.getDate()
+  );
+}
+
+var lastDate = currentKey();
+
+function updateToday() {
+  var d = new Date();
+
+  var days = [
+    "星期日","星期一","星期二",
+    "星期三","星期四","星期五","星期六"
+  ];
+
   document.getElementById("today").innerHTML =
-    d.getFullYear() + "年" +
     (d.getMonth()+1) + "月" +
     d.getDate() + "日 " +
     days[d.getDay()];
 }
 
 function drawCalendar() {
+
   var names = ["日","一","二","三","四","五","六"];
-  var html = "";
-  var first = new Date(viewYear,viewMonth,1).getDay();
-  var total = new Date(viewYear,viewMonth+1,0).getDate();
+
+  var first =
+    new Date(viewYear,viewMonth,1).getDay();
+
+  var total =
+    new Date(viewYear,viewMonth+1,0).getDate();
+
   var today = new Date();
 
   document.getElementById("monthname").innerHTML =
-    viewYear + "年 " + (viewMonth+1) + "月";
+    viewYear + "年" + (viewMonth+1) + "月";
+
+  var html = "<thead><tr>";
 
   for (var i=0;i<7;i++) {
-    html += '<div class="dayname">' + names[i] + '</div>';
+    html += "<th>" + names[i] + "</th>";
   }
 
-  for (var j=0;j<first;j++) {
-    html += '<div class="day empty"></div>';
+  html += "</tr></thead><tbody>";
+
+  var cells = Math.ceil((first+total)/7)*7;
+
+  for (var c=0;c<cells;c++) {
+
+    if (c%7===0) html += "<tr>";
+
+    var n = c-first+1;
+
+    if (n<1 || n>total) {
+
+      html += '<td class="empty"></td>';
+
+    } else {
+
+      var isToday =
+        n===today.getDate() &&
+        viewMonth===today.getMonth() &&
+        viewYear===today.getFullYear();
+
+      html += '<td class="' +
+        (isToday ? "todaymark" : "") +
+        '">' + n + '</td>';
+    }
+
+    if (c%7===6) html += "</tr>";
   }
 
-  for (var n=1;n<=total;n++) {
-    var isToday =
-      n === today.getDate() &&
-      viewMonth === today.getMonth() &&
-      viewYear === today.getFullYear();
+  html += "</tbody>";
 
-    html += '<div class="day ' +
-      (isToday ? 'todaymark' : '') + '">' + n + '</div>';
-  }
-
-  document.getElementById("calendar").innerHTML = html;
+  document.getElementById("calendar").innerHTML =
+    html;
 }
 
 function changeMonth(step) {
+
   viewMonth += step;
-  if (viewMonth < 0) {
-    viewMonth = 11;
+
+  if (viewMonth<0) {
+    viewMonth=11;
     viewYear--;
   }
-  if (viewMonth > 11) {
-    viewMonth = 0;
+
+  if (viewMonth>11) {
+    viewMonth=0;
     viewYear++;
   }
+
   drawCalendar();
 }
 
-function getTasks() {
-  var key = "kindle_tasks_" +
-    dateKey(now.getFullYear(),now.getMonth(),now.getDate());
-  try {
-    return JSON.parse(localStorage.getItem(key) || "[]");
-  } catch(e) {
-    return [];
-  }
+function weatherText(code) {
+
+  if (code===0) return "晴朗";
+  if (code===1) return "大致晴朗";
+  if (code===2) return "多雲時晴";
+  if (code===3) return "陰天";
+  if (code===45 || code===48) return "有霧";
+  if (code>=51 && code<=57) return "毛毛雨";
+  if (code>=61 && code<=67) return "下雨";
+  if (code>=71 && code<=77) return "降雪";
+  if (code>=80 && code<=82) return "陣雨";
+  if (code>=85 && code<=86) return "陣雪";
+  if (code>=95) return "雷雨";
+
+  return "天氣變化中";
 }
 
-function saveTasks(list) {
-  var key = "kindle_tasks_" +
-    dateKey(now.getFullYear(),now.getMonth(),now.getDate());
-  try {
-    localStorage.setItem(key,JSON.stringify(list));
-  } catch(e) {}
+function weatherError(message) {
+
+  document.getElementById("weather-time").innerHTML =
+    message + "，請稍後重新整理。";
 }
 
-function showTasks() {
-  var list = getTasks();
-  var html = "";
-  for (var i=0;i<list.length;i++) {
-    html += '<div class="taskrow ' +
-      (list[i].done ? 'done' : '') + '">' +
-      '<input type="checkbox" ' +
-      (list[i].done ? 'checked' : '') +
-      ' onchange="toggleTask(' + i + ')">' +
-      '<span>' + escapeHTML(list[i].text) + '</span>' +
-      '<button onclick="deleteTask(' + i + ')">刪除</button>' +
-      '</div>';
-  }
-  document.getElementById("tasks").innerHTML =
-    html || '<p>今天還沒有工作事項。</p>';
+function loadWeather() {
+
+  var url =
+    "https://api.open-meteo.com/v1/forecast" +
+    "?latitude=25.169" +
+    "&longitude=121.440" +
+    "&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m" +
+    "&daily=precipitation_probability_max" +
+    "&timezone=Asia%2FTaipei" +
+    "&forecast_days=1";
+
+  var xhr = new XMLHttpRequest();
+
+  xhr.open("GET",url,true);
+  xhr.timeout = 15000;
+
+  xhr.onreadystatechange = function() {
+
+    if (xhr.readyState!==4) return;
+
+    if (xhr.status!==200) {
+      weatherError("天氣暫時無法更新");
+      return;
+    }
+
+    try {
+
+      var data = JSON.parse(xhr.responseText);
+      var w = data.current;
+
+      var rain = "--";
+
+      if (data.daily &&
+          data.daily.precipitation_probability_max &&
+          data.daily.precipitation_probability_max[0] != null) {
+
+        rain =
+          data.daily.precipitation_probability_max[0] +
+          "%";
+      }
+
+      document.getElementById("weather").innerHTML =
+
+        '<div class="temperature">' +
+        w.temperature_2m + '°C　' +
+        weatherText(w.weather_code) +
+        '</div>' +
+
+        '<div class="weather-detail">' +
+        '體感 ' + w.apparent_temperature +
+        '°C｜濕度 ' +
+        w.relative_humidity_2m + '%' +
+        '</div>' +
+
+        '<div class="weather-detail">' +
+        '風速 ' + w.wind_speed_10m +
+        ' km/h' +
+        '</div>' +
+
+        '<div class="weather-detail">' +
+        '今日最高降雨機率 ' + rain +
+        '</div>';
+
+      document.getElementById("weather-time").innerHTML =
+        "資料時間：" + w.time.replace("T"," ");
+
+    } catch(e) {
+
+      weatherError("天氣資料讀取失敗");
+    }
+  };
+
+  xhr.onerror = function() {
+    weatherError("網路連線失敗");
+  };
+
+  xhr.ontimeout = function() {
+    weatherError("天氣連線逾時");
+  };
+
+  xhr.send();
 }
 
 function escapeHTML(s) {
-  return String(s).replace(/&/g,"&amp;")
+
+  return String(s)
+    .replace(/&/g,"&amp;")
     .replace(/</g,"&lt;")
     .replace(/>/g,"&gt;")
     .replace(/"/g,"&quot;")
     .replace(/'/g,"&#39;");
 }
 
+function getTasks() {
+
+  try {
+
+    var list = JSON.parse(
+      localStorage.getItem(
+        "kindle_tasks_" + currentKey()
+      ) || "[]"
+    );
+
+    return list instanceof Array ? list : [];
+
+  } catch(e) {
+
+    document.getElementById("task-status").innerHTML =
+      "此瀏覽器無法讀取工作事項儲存資料。";
+
+    return [];
+  }
+}
+
+function saveTasks(list) {
+
+  try {
+
+    localStorage.setItem(
+      "kindle_tasks_" + currentKey(),
+      JSON.stringify(list)
+    );
+
+    document.getElementById("task-status").innerHTML =
+      "";
+
+    return true;
+
+  } catch(e) {
+
+    document.getElementById("task-status").innerHTML =
+      "無法儲存，請確認瀏覽器設定。";
+
+    return false;
+  }
+}
+
+function showTasks() {
+
+  var list = getTasks();
+  var html = "";
+  var completed = 0;
+
+  for (var i=0;i<list.length;i++) {
+
+    if (list[i].done) completed++;
+
+    html +=
+
+      '<div class="taskrow ' +
+      (list[i].done ? "done" : "") + '">' +
+
+      '<div class="taskcheck">' +
+      '<input type="checkbox" ' +
+      (list[i].done ? "checked" : "") +
+      ' onchange="toggleTask(' + i + ')">' +
+      '</div>' +
+
+      '<div class="tasktext">' +
+      escapeHTML(list[i].text) +
+      '</div>' +
+
+      '<div class="taskdelete">' +
+      '<button onclick="deleteTask(' + i + ')">' +
+      '刪除</button></div></div>';
+  }
+
+  document.getElementById("task-title").innerHTML =
+    "今日工作事項　" +
+    completed + "/" + list.length;
+
+  document.getElementById("tasks").innerHTML =
+    html || "今天還沒有工作事項。";
+}
+
 function addTask() {
-  var input = document.getElementById("taskinput");
-  var value = input.value.replace(/^\s+|\s+$/g,"");
+
+  var input =
+    document.getElementById("taskinput");
+
+  var value =
+    input.value.replace(/^\s+|\s+$/g,"");
+
   if (!value) return;
+
   var list = getTasks();
-  list.push({text:value,done:false});
-  saveTasks(list);
-  input.value = "";
-  showTasks();
+
+  list.push({
+    text:value,
+    done:false
+  });
+
+  if (saveTasks(list)) {
+    input.value="";
+    showTasks();
+  }
 }
-
-function toggleTask(i) {
-  var list = getTasks();
-  list[i].done = !list[i].done;
-  saveTasks(list);
-  showTasks();
-}
-
-function deleteTask(i) {
-  var list = getTasks();
-  list.splice(i,1);
-  saveTasks(list);
-  showTasks();
-}
-
-
-function weatherText(code) {
-  if (code === 0) return "晴朗";
-  if (code === 1) return "大致晴朗";
-  if (code === 2) return "多雲時晴";
-  if (code === 3) return "陰天";
-  if (code === 45 || code === 48) return "有霧";
-  if (code >= 51 && code <= 57) return "毛毛雨";
-  if (code >= 61 && code <= 67) return "下雨";
-  if (code >= 71 && code <= 77) return "降雪";
-  if (code >= 80 && code <= 82) return "陣雨";
-  if (code >= 85 && code <= 86) return "陣雪";
-  if (code >= 95) return "雷雨";
-  return "天氣變化中";
-}
-
-function loadWeather() {
-  var url =
-    "https://api.open-meteo.com/v1/forecast" +
-    "?latitude=25.169" +
-    "&longitude=121.440" +
-    "&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m" +
-    "&timezone=Asia%2FTaipei";
-
-  var xhr = new XMLHttpRequest();
-
-  xhr.open("GET", url, true);
-  xhr.timeout = 15000;
-
-  xhr.onreadystatechange = function() {
-    if (xhr.readyState !== 4) return;
-
-    var box = document.getElementById("weather");
-    var time = document.getElementById("weather-time");
-
-    if (xhr.status !== 200) {
-      box.innerHTML = "天氣暫時無法取得，請稍後重新整理。";
-      return;
-    }
-
-    try {
-      var data = JSON.parse(xhr.responseText);
-      var w = data.current;
-
-      box.innerHTML =
-        "<div style='font-size:25px;font-weight:bold'>" +
-        weatherText(w.weather_code) + "　" +
-        w.temperature_2m + "°C</div>" +
-        "<p>體感溫度：" +
-        w.apparent_temperature + "°C</p>" +
-        "<p>相對濕度：" +
-        w.relative_humidity_2m + "%</p>" +
-        "<p>風速：" +
-        w.wind_speed_10m + " km/h</p>";
-
-      time.innerHTML =
-        "資料時間：" + w.time.replace("T"," ") +
-        "（台灣時間）";
-
-    } catch(e) {
-      box.innerHTML = "天氣資料讀取失敗。";
-    }
-  };
-
-  xhr.onerror = function() {
-    document.getElementById("weather").innerHTML =
-      "網路連線失敗，請稍後重試。";
-  };
-
-  xhr.ontimeout = function() {
-    document.getElementById("weather").innerHTML =
-      "天氣連線逾時，請重新整理。";
-  };
-
-  xhr.send();
-}
-
-loadWeather();
-setInterval(loadWeather, 1800000);
-
-updateToday();
-drawCalendar();
-showTasks();
-</script>
-</body>
-</html>
