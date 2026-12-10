@@ -1,0 +1,299 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>我的 Kindle 月曆</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 18px;
+  background: #fff;
+  color: #111;
+  font-family: Arial, sans-serif;
+}
+.wrap { max-width: 850px; margin: auto; }
+.header {
+  text-align: center;
+  border-bottom: 3px solid #111;
+  padding-bottom: 12px;
+}
+h1 { font-size: 30px; margin: 5px; }
+.today { font-size: 23px; font-weight: bold; }
+.monthbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 18px 0 10px;
+}
+.monthbar button, button {
+  background: white;
+  color: black;
+  border: 2px solid black;
+  padding: 9px 13px;
+  font-size: 17px;
+  border-radius: 5px;
+}
+.monthname { font-size: 25px; font-weight: bold; }
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+.dayname {
+  text-align: center;
+  font-size: 17px;
+  font-weight: bold;
+  padding: 9px 0;
+  border-bottom: 2px solid black;
+}
+.day {
+  min-height: 55px;
+  border: 1px solid #999;
+  text-align: center;
+  padding: 10px 2px;
+  font-size: 19px;
+}
+.day.todaymark {
+  background: #111;
+  color: white;
+  font-weight: bold;
+}
+.day.empty { border: 0; }
+.section {
+  border-top: 3px solid #111;
+  margin-top: 22px;
+  padding-top: 12px;
+}
+h2 { font-size: 23px; margin: 5px 0 12px; }
+.weather {
+  border: 2px solid black;
+  padding: 14px;
+  font-size: 20px;
+}
+.taskrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 3px;
+  border-bottom: 1px solid #999;
+  font-size: 18px;
+}
+.taskrow input { width: 22px; height: 22px; }
+.taskrow.done span {
+  text-decoration: line-through;
+  color: #777;
+}
+.taskrow button {
+  margin-left: auto;
+  padding: 4px 9px;
+  font-size: 14px;
+}
+.addrow {
+  display: flex;
+  gap: 6px;
+  margin-top: 12px;
+}
+.addrow input {
+  min-width: 0;
+  flex: 1;
+  font-size: 17px;
+  padding: 10px;
+  border: 2px solid black;
+}
+.footer {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 14px;
+}
+@media (max-width: 500px) {
+  body { padding: 9px; }
+  h1 { font-size: 25px; }
+  .day { min-height: 43px; font-size: 17px; padding: 9px 1px; }
+  .monthname { font-size: 21px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <h1>我的生活月曆</h1>
+    <div class="today" id="today"></div>
+  </div>
+
+  <div class="monthbar">
+    <button onclick="changeMonth(-1)">上個月</button>
+    <div class="monthname" id="monthname"></div>
+    <button onclick="changeMonth(1)">下個月</button>
+  </div>
+
+  <div class="calendar" id="calendar"></div>
+
+  <div class="section">
+    <h2>今日天氣</h2>
+    <div class="weather">
+      天氣資訊：下一階段設定<br>
+      <small>將加入台灣即時天氣與溫度</small>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>今日工作事項</h2>
+    <div id="tasks"></div>
+    <div class="addrow">
+      <input id="taskinput" type="text"
+        placeholder="輸入今天要做的事">
+      <button onclick="addTask()">新增</button>
+    </div>
+  </div>
+
+  <div class="footer">
+    KINDLE PERSONAL DASHBOARD
+  </div>
+</div>
+
+<script>
+var now = new Date();
+var viewYear = now.getFullYear();
+var viewMonth = now.getMonth();
+
+function pad(n) {
+  return n < 10 ? "0" + n : "" + n;
+}
+
+function dateKey(y,m,d) {
+  return y + "-" + pad(m+1) + "-" + pad(d);
+}
+
+function updateToday() {
+  var days = ["星期日","星期一","星期二",
+              "星期三","星期四","星期五","星期六"];
+  var d = new Date();
+  document.getElementById("today").innerHTML =
+    d.getFullYear() + "年" +
+    (d.getMonth()+1) + "月" +
+    d.getDate() + "日 " +
+    days[d.getDay()];
+}
+
+function drawCalendar() {
+  var names = ["日","一","二","三","四","五","六"];
+  var html = "";
+  var first = new Date(viewYear,viewMonth,1).getDay();
+  var total = new Date(viewYear,viewMonth+1,0).getDate();
+  var today = new Date();
+
+  document.getElementById("monthname").innerHTML =
+    viewYear + "年 " + (viewMonth+1) + "月";
+
+  for (var i=0;i<7;i++) {
+    html += '<div class="dayname">' + names[i] + '</div>';
+  }
+
+  for (var j=0;j<first;j++) {
+    html += '<div class="day empty"></div>';
+  }
+
+  for (var n=1;n<=total;n++) {
+    var isToday =
+      n === today.getDate() &&
+      viewMonth === today.getMonth() &&
+      viewYear === today.getFullYear();
+
+    html += '<div class="day ' +
+      (isToday ? 'todaymark' : '') + '">' + n + '</div>';
+  }
+
+  document.getElementById("calendar").innerHTML = html;
+}
+
+function changeMonth(step) {
+  viewMonth += step;
+  if (viewMonth < 0) {
+    viewMonth = 11;
+    viewYear--;
+  }
+  if (viewMonth > 11) {
+    viewMonth = 0;
+    viewYear++;
+  }
+  drawCalendar();
+}
+
+function getTasks() {
+  var key = "kindle_tasks_" +
+    dateKey(now.getFullYear(),now.getMonth(),now.getDate());
+  try {
+    return JSON.parse(localStorage.getItem(key) || "[]");
+  } catch(e) {
+    return [];
+  }
+}
+
+function saveTasks(list) {
+  var key = "kindle_tasks_" +
+    dateKey(now.getFullYear(),now.getMonth(),now.getDate());
+  try {
+    localStorage.setItem(key,JSON.stringify(list));
+  } catch(e) {}
+}
+
+function showTasks() {
+  var list = getTasks();
+  var html = "";
+  for (var i=0;i<list.length;i++) {
+    html += '<div class="taskrow ' +
+      (list[i].done ? 'done' : '') + '">' +
+      '<input type="checkbox" ' +
+      (list[i].done ? 'checked' : '') +
+      ' onchange="toggleTask(' + i + ')">' +
+      '<span>' + escapeHTML(list[i].text) + '</span>' +
+      '<button onclick="deleteTask(' + i + ')">刪除</button>' +
+      '</div>';
+  }
+  document.getElementById("tasks").innerHTML =
+    html || '<p>今天還沒有工作事項。</p>';
+}
+
+function escapeHTML(s) {
+  return String(s).replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;")
+    .replace(/'/g,"&#39;");
+}
+
+function addTask() {
+  var input = document.getElementById("taskinput");
+  var value = input.value.replace(/^\s+|\s+$/g,"");
+  if (!value) return;
+  var list = getTasks();
+  list.push({text:value,done:false});
+  saveTasks(list);
+  input.value = "";
+  showTasks();
+}
+
+function toggleTask(i) {
+  var list = getTasks();
+  list[i].done = !list[i].done;
+  saveTasks(list);
+  showTasks();
+}
+
+function deleteTask(i) {
+  var list = getTasks();
+  list.splice(i,1);
+  saveTasks(list);
+  showTasks();
+}
+
+updateToday();
+drawCalendar();
+showTasks();
+</script>
+</body>
+</html>
